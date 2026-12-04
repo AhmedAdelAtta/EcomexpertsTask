@@ -10,11 +10,11 @@ The project also includes the optional backend API requirement, implemented usin
 
 ### Desktop
 
-![Desktop bundle builder](docs/screenshots/desktop.png)
+![Desktop bundle builder](docs/screenshots/desktop-1.png)
 
 ### Alternative Desktop Layout
 
-![Alternative desktop layout](docs/screenshots/alternative-desktop.png)
+![Alternative desktop layout](docs/screenshots/desktop-2.png)
 
 ### Mobile
 
@@ -83,7 +83,7 @@ The project also includes the optional backend API requirement, implemented usin
 Clone the repository and install the dependencies:
 
 ```bash
-git clone REPLACE_WITH_REPOSITORY_URL
+gh repo clone AhmedAdelAtta/EcomexpertsTask
 cd ecomexperts-bundle-builder-js
 npm ci
 ```

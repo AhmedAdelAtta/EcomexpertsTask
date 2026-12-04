@@ -84,7 +84,7 @@ Clone the repository and install the dependencies:
 
 ```bash
 gh repo clone AhmedAdelAtta/EcomexpertsTask
-cd ecomexperts-bundle-builder-js
+cd EcomexpertsTask
 npm ci
 ```
 

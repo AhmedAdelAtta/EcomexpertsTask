@@ -1,74 +1,12 @@
 # Security Bundle Builder
 
+[![CI](https://github.com/AhmedAdelAtta/EcomexpertsTask/actions/workflows/ci.yml/badge.svg)](https://github.com/AhmedAdelAtta/EcomexpertsTask/actions/workflows/ci.yml)
+
 A responsive, data-driven security bundle builder developed for the EcomExperts frontend technical assessment.
 
-The application enables users to customize a security system through a four-step configuration experience, review their selections in real time, calculate bundle pricing and savings, and save their configuration for later.
+The application allows users to configure a personalized security system through a four-step accordion, manage individual product variants, review selections in real time, calculate pricing and savings, and save their configuration for later.
 
-The project also includes the optional backend API requirement, implemented using Node.js and Express.
-
-## Screenshots
-
-### Desktop
-
-![Desktop bundle builder](docs/screenshots/desktop-1.jpeg)
-
-### Alternative Desktop Layout
-
-![Alternative desktop layout](docs/screenshots/desktop-2.jpeg)
-
-### Mobile
-
-![Mobile bundle builder](docs/screenshots/mobile.jpeg)
-
-## Features
-
-- Four-step accordion-based configuration experience.
-- Data-driven product catalogue, configuration steps and bundle settings.
-- Independent quantity management for individual product variants.
-- Active variant selection with variant-specific quantity controls.
-- Selected-product indicators based on all selected variants.
-- Distinct product counts for each configuration step.
-- Real-time synchronization between the product builder and review panel.
-- Separate review entries for selected product variants.
-- Dynamic pricing, discounts, shipping, recurring charges and bundle savings.
-- Optional subscription selection.
-- Quantity constraints for required products.
-- Explicit save and restore functionality using LocalStorage.
-- Responsive desktop, tablet and mobile layouts.
-- Keyboard-accessible controls and reduced-motion support.
-- Express REST API with asynchronous catalogue loading.
-- Local JSON fallback when the API is unavailable.
-- Automated frontend unit tests, integration tests and backend HTTP tests.
-
-## Technology Stack
-
-### Frontend
-
-- React
-- JavaScript and JSX
-- Vite
-- CSS Modules
-- React Context and useReducer
-- LocalStorage
-
-### Backend
-
-- Node.js
-- Express
-- JSON-based data source
-
-### Testing and Development
-
-- Vitest
-- React Testing Library
-- Testing Library User Event
-- jsdom
-- V8 coverage
-- Node.js test runner
-- Supertest
-- Oxlint
-- Prettier
-- GitHub Actions
+The implementation also includes the optional backend API using Node.js and Express, with frontend integration, response validation, local data fallback, and automated testing.
 
 ## Getting Started
 
@@ -83,7 +21,7 @@ The project also includes the optional backend API requirement, implemented usin
 Clone the repository and install the dependencies:
 
 ```bash
-gh repo clone AhmedAdelAtta/EcomexpertsTask
+git clone https://github.com/AhmedAdelAtta/EcomexpertsTask.git
 cd EcomexpertsTask
 npm ci
 ```
@@ -94,15 +32,13 @@ npm ci
 npm run dev:full
 ```
 
-This starts the Vite development server and Express API concurrently.
+This starts the Vite frontend and Express backend concurrently.
 
 Open the frontend URL displayed in the terminal.
 
-The API runs at:
+The backend API runs at `http://localhost:3001`.
 
-```text
-http://localhost:3001
-```
+No database, environment variables, API keys, or additional configuration are required.
 
 ### Run the Frontend Independently
 
@@ -110,7 +46,7 @@ http://localhost:3001
 npm run dev
 ```
 
-The frontend can operate independently using its bundled JSON catalogue when the API is unavailable.
+The frontend remains functional using its bundled JSON catalogue when the backend is unavailable.
 
 ### Run the Backend Independently
 
@@ -125,98 +61,206 @@ npm run build
 npm start
 ```
 
-Open:
-
-```text
-http://localhost:3001
-```
+Open [http://localhost:3001](http://localhost:3001).
 
 Express serves both the compiled React application and the REST API from the same origin.
 
+## Screenshots
+
+### Desktop Layout
+
+![Desktop security bundle builder](docs/screenshots/desktop-1.jpeg)
+
+### Alternative Desktop Layout
+
+![Alternative desktop security bundle builder](docs/screenshots/desktop-2.jpeg)
+
+### Mobile Layout
+
+<p align="center">
+  <img src="docs/screenshots/mobile.jpeg" alt="Mobile security bundle builder" width="390" />
+</p>
+
+## Features
+
+### Bundle Configuration
+
+- Four-step accordion-based configuration experience.
+- Initial seeded configuration with the camera step expanded.
+- Independent quantity management for each product variant.
+- Variant-specific quantity controls and product imagery.
+- Selected-product indicators based on quantities across all variants.
+- Distinct product counts for each configuration step.
+- Optional subscription selection.
+- Quantity constraints for required products.
+
+### Live Review and Pricing
+
+- Bidirectional synchronization between the builder and review panel.
+- Separate review entries for selected product variants.
+- Products organized into category-based review groups.
+- Dynamic line totals, original prices, discounts, shipping, recurring charges, and bundle savings.
+- Checkout placeholder confirmation.
+
+### Persistence and User Experience
+
+- Explicit save and restore functionality using LocalStorage.
+- Versioned configuration snapshots and saved-data validation.
+- Responsive desktop, tablet, and mobile layouts.
+- Keyboard-accessible controls and reduced-motion support.
+- Loading states and save confirmation feedback.
+
+### Backend and Engineering Enhancements
+
+- Express REST API serving the complete bundle configuration.
+- Asynchronous catalogue initialization.
+- API response validation and request timeout.
+- Local JSON fallback when the backend is unavailable.
+- Automated frontend unit and integration tests.
+- Automated backend HTTP tests.
+- GitHub Actions continuous integration.
+
+## Technology Stack
+
+| Area                   | Technologies                                         |
+| ---------------------- | ---------------------------------------------------- |
+| Frontend               | React, JavaScript, JSX, Vite                         |
+| Styling                | CSS Modules, CSS Grid, Flexbox, shared design tokens |
+| State management       | React Context, useReducer                            |
+| Persistence            | LocalStorage                                         |
+| Backend                | Node.js, Express                                     |
+| Data source            | JSON                                                 |
+| Frontend testing       | Vitest, React Testing Library, User Event, jsdom     |
+| Backend testing        | Node.js test runner, Supertest                       |
+| Coverage               | V8                                                   |
+| Code quality           | Oxlint, Prettier                                     |
+| Continuous integration | GitHub Actions                                       |
+
 ## Available Scripts
 
-| Command               | Description                            |
-| --------------------- | -------------------------------------- |
-| npm run dev           | Start the frontend development server  |
-| npm run dev:server    | Start the Express API in watch mode    |
-| npm run dev:full      | Start frontend and backend together    |
-| npm run build         | Generate the production frontend build |
-| npm start             | Start the production Express server    |
-| npm run preview       | Preview the Vite production build      |
-| npm test              | Run frontend automated tests           |
-| npm run test:watch    | Run frontend tests in watch mode       |
-| npm run test:api      | Run backend HTTP tests                 |
-| npm run test:all      | Run frontend and backend tests         |
-| npm run test:coverage | Generate frontend coverage reports     |
-| npm run lint          | Run Oxlint                             |
-| npm run format        | Format project files with Prettier     |
-| npm run format:check  | Check code formatting                  |
+| Command                 | Description                            |
+| ----------------------- | -------------------------------------- |
+| `npm run dev`           | Start the frontend development server  |
+| `npm run dev:server`    | Start the Express API in watch mode    |
+| `npm run dev:full`      | Start frontend and backend together    |
+| `npm run build`         | Generate the production frontend build |
+| `npm start`             | Start the production Express server    |
+| `npm run preview`       | Preview the Vite production build      |
+| `npm test`              | Run frontend automated tests           |
+| `npm run test:watch`    | Run frontend tests in watch mode       |
+| `npm run test:api`      | Run backend HTTP tests                 |
+| `npm run test:all`      | Run frontend and backend tests         |
+| `npm run test:coverage` | Generate frontend coverage reports     |
+| `npm run lint`          | Run Oxlint                             |
+| `npm run format`        | Format project files with Prettier     |
+| `npm run format:check`  | Check code formatting                  |
 
 ## Project Architecture
 
 ```text
-server/
-  app.js
-  index.js
-  bundleData.js
-  tests/
-
-src/
-  assets/
-  components/
-    builder/
-    common/
-    review/
-  context/
-  data/
-  hooks/
-  services/
-  test/
-  utils/
+.
+├── .github/
+│   └── workflows/
+├── docs/
+│   └── screenshots/
+├── server/
+│   ├── tests/
+│   ├── app.js
+│   ├── bundleData.js
+│   └── index.js
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── builder/
+│   │   ├── common/
+│   │   └── review/
+│   ├── context/
+│   ├── data/
+│   ├── hooks/
+│   ├── services/
+│   ├── test/
+│   ├── utils/
+│   ├── App.jsx
+│   ├── App.module.css
+│   └── main.jsx
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
 ```
 
 ### Component Architecture
 
-The interface is divided into two main feature areas: the bundle builder and the live review panel.
+The interface is divided into two primary feature areas: the bundle builder and the live review panel.
 
-Reusable components such as quantity steppers, variant selectors, buttons, icons and price displays are shared between feature components.
+The builder manages the four configuration steps, while the review panel presents the selected products, quantities, prices, and order summary.
 
-CSS Modules provide locally scoped component styles, while shared design tokens maintain consistency across typography, spacing, colors and responsive layouts.
+Shared components such as quantity steppers, variant selectors, buttons, icons, discount badges, and price displays are reused throughout the application.
+
+CSS Modules provide component-level style isolation, while shared design tokens maintain consistent typography, spacing, colors, and responsive behavior.
 
 ### State Management
 
-React Context and useReducer provide a centralized state model for the bundle configuration.
+React Context and `useReducer` provide a centralized state model for the bundle configuration.
 
-The state stores product quantities by product and variant ID, active variant selections, and the currently expanded configuration step.
+The state contains:
 
-Both the builder and review panel consume the same state, allowing changes made in either area to remain synchronized.
+- Quantities indexed by product and variant ID.
+- Active variant selections.
+- The currently expanded accordion step.
 
-Derived values, including selected-product counts, review groups, totals and savings, are calculated using selectors rather than duplicated in application state.
+Both the builder and review panel consume the same state, ensuring that quantity changes remain synchronized regardless of where they originate.
+
+Review items, selected-product counts, category groups, pricing, and savings are derived through selectors rather than stored as duplicated state.
+
+### Application Data Flow
+
+```mermaid
+flowchart TD
+    A[JSON Catalogue] --> B[Express REST API]
+    B --> C[Frontend Data Loader]
+    A -->|Local fallback| C
+    C --> D[Shared Data Module]
+    D --> E[Bundle Provider]
+    F[LocalStorage] -->|Restore| E
+    E --> G[Reducer and Selectors]
+    G --> H[Bundle Builder]
+    G --> I[Live Review Panel]
+    H -->|User actions| E
+    I -->|User actions| E
+    I -->|Explicit save| F
+```
 
 ### Data Architecture
 
-The catalogue is defined through four JSON files:
+The application uses four JSON configuration files as its primary data source.
 
-| File                | Responsibility                                                  |
-| ------------------- | --------------------------------------------------------------- |
-| products.json       | Product information, variants, pricing and quantity constraints |
-| steps.json          | Configuration step definitions                                  |
-| initialBundle.json  | Initial seeded configuration                                    |
-| bundleSettings.json | Shipping, currency, guarantee and bundle settings               |
+| File                  | Responsibility                                                          |
+| --------------------- | ----------------------------------------------------------------------- |
+| `products.json`       | Product information, variants, prices, images, and quantity constraints |
+| `steps.json`          | Accordion step definitions and navigation                               |
+| `initialBundle.json`  | Default selections and seeded configuration                             |
+| `bundleSettings.json` | Currency, shipping, guarantee, financing, and pricing settings          |
 
-The Express API reads these same files.
+The Express backend and local frontend fallback use the same source files, avoiding separately maintained product catalogues.
 
-During application initialization, the frontend requests the catalogue from the API, validates the response and initializes the shared data module before rendering the bundle provider.
+During initialization, the frontend requests the catalogue from the API and validates the response before mounting the bundle provider.
 
-If the API is unavailable or the response fails validation, the application falls back to its bundled JSON data.
-
-This approach avoids maintaining separate frontend and backend catalogues.
+This ensures that saved configurations, product selections, and pricing calculations use the active catalogue.
 
 ## REST API
+
+The optional backend requirement is implemented using Node.js and Express.
+
+The API is read-only and does not require authentication, a database, or external services.
 
 ### GET /api/health
 
 Returns the server health status.
+
+```bash
+curl http://localhost:3001/api/health
+```
 
 Example response:
 
@@ -228,7 +272,11 @@ Example response:
 
 ### GET /api/bundle
 
-Returns the complete bundle catalogue and configuration.
+Returns the complete product catalogue and bundle configuration.
+
+```bash
+curl http://localhost:3001/api/bundle
+```
 
 Response structure:
 
@@ -242,27 +290,43 @@ Response structure:
 }
 ```
 
-The arrays and objects above are abbreviated for documentation purposes.
+The arrays and objects above are abbreviated for documentation purposes. The actual response contains the complete configuration.
 
-The endpoint returns the actual products, variants, configuration steps, initial selections and bundle settings.
+### HTTP Responses
 
-The API is read-only. Checkout processing, authentication and server-side customer accounts are outside the assessment scope.
+| Status | Description                               |
+| ------ | ----------------------------------------- |
+| 200    | Successful API response                   |
+| 404    | Unknown endpoint or unsupported operation |
+| 500    | Unable to load bundle data                |
+
+### Frontend Integration
+
+The frontend consumes the API through a dedicated data-loading service.
+
+During development, Vite proxies `/api` requests to the Express server. In production, Express serves the frontend and API from the same origin.
+
+The application displays a loading skeleton during initialization.
+
+If the API is unavailable, returns invalid data, or exceeds the three-second request timeout, the application falls back to its bundled JSON configuration.
+
+The catalogue remains stable throughout the active shopping session.
 
 ## Pricing and Calculations
 
-All monetary values are represented internally as integer cents to avoid floating-point rounding errors.
+All monetary values are represented internally as integer cents to avoid floating-point rounding errors in financial calculations.
 
 The pricing engine calculates:
 
 - Product and variant-specific unit prices.
-- Line totals based on quantity.
+- Quantity-based line totals.
 - Original prices and discounts.
 - One-time product charges.
 - Recurring subscription charges.
 - Shipping charges.
 - Grand total and bundle savings.
 
-The initial seeded configuration produces:
+The initial seeded configuration produces the following values:
 
 | Value                  |      Amount |
 | ---------------------- | ----------: |
@@ -271,122 +335,191 @@ The initial seeded configuration produces:
 | Bundle savings         |      $56.91 |
 | Recurring subscription | $9.99/month |
 
-The checkout total includes the first subscription payment according to the bundle settings.
+The checkout total includes the first subscription payment, as defined in the bundle settings.
 
-The catalogue uses illustrative product prices. Calculations are derived consistently from those values rather than hardcoded to reproduce the totals displayed in the supplied Figma references.
+Product prices are illustrative assessment data. Totals and savings are calculated consistently from the catalogue instead of being hardcoded to reproduce the example values displayed in Figma.
 
-Financing information is illustrative and does not represent an implemented financing service.
+The financing message is illustrative and does not represent an implemented financing service.
 
 ## Save and Restore
 
-The Save my system for later action stores a versioned configuration snapshot in LocalStorage.
+The **Save my system for later** action stores a versioned configuration snapshot in LocalStorage.
 
-The saved configuration includes:
+The snapshot includes product and variant quantities, active variant selections, subscription selection, sensor and accessory selections, and the currently expanded accordion step.
 
-- Product and variant quantities.
-- Active variant selections.
-- Subscription selection.
-- Sensor and accessory selections.
-- Currently expanded accordion step.
+When the application is reopened, saved data is validated against the current catalogue before restoration.
 
-Saved data is validated against the current catalogue before restoration.
+The persistence layer handles:
 
-Invalid product references are ignored, quantity constraints are enforced, and malformed or incompatible storage data falls back to the default configuration.
+- Unknown product and variant references.
+- Invalid or out-of-range quantities.
+- Required-product constraints.
+- Invalid accordion and variant selections.
+- Malformed JSON.
+- Unsupported storage versions.
+- Unavailable browser storage.
 
 Saving is explicit rather than automatic. Changes made after the most recent save are not persisted unless the user saves again.
+
+Calculated prices and totals are not stored. They are recalculated from the active catalogue when the configuration is restored.
 
 Persistence is specific to the browser and website origin. Cross-device synchronization is outside the assessment scope.
 
 ## Responsive Design
 
-The primary desktop layout follows the supplied two-column Figma reference.
+The primary desktop layout follows the supplied two-column Figma reference, with the configuration builder on the left and the live review panel on the right.
 
-The alternative desktop reference informs an additional responsive layout with vertically arranged camera cards and a wider review section.
+The alternative desktop reference informs an intermediate layout with vertically arranged camera cards and a wider review section.
 
-The application also adapts to tablet and mobile screen sizes using CSS Grid, Flexbox and responsive media queries.
+Tablet and mobile layouts adapt through CSS Grid, Flexbox, and responsive media queries.
 
-Where expanded accordion states or intermediate viewport designs were not explicitly provided, additional layouts were designed to remain consistent with the supplied visual language.
+Where expanded accordion states or intermediate viewport designs were not explicitly provided, additional layouts were developed using the same visual language as the supplied references.
 
 Mobile quantity controls are intentionally larger to improve touch usability.
 
+Accessibility considerations include semantic HTML, accessible control labels, accordion state attributes, visible keyboard focus, status announcements, and reduced-motion support.
+
 ## Testing
 
-Run the complete frontend and backend test suite:
+The application includes automated frontend unit tests, frontend integration tests, and backend HTTP tests.
+
+### Run All Tests
 
 ```bash
 npm run test:all
 ```
 
-Generate the frontend coverage report:
+### Frontend Tests
+
+```bash
+npm test
+```
+
+### Backend API Tests
+
+```bash
+npm run test:api
+```
+
+### Coverage Report
 
 ```bash
 npm run test:coverage
 ```
 
-The suite covers:
+The coverage report includes statement, branch, function, and line coverage.
 
-- Pricing calculations and currency formatting.
-- State reducer behavior and immutability.
-- Independent variant quantities.
-- Distinct selected-product counts.
-- Catalogue integrity and image references.
-- LocalStorage saving, restoration and invalid-data recovery.
-- Bidirectional builder and review synchronization.
-- Accordion navigation.
-- Subscription selection.
-- Checkout placeholder behavior.
-- API response validation and fallback.
-- Remote catalogue initialization.
-- Backend HTTP endpoint behavior.
+The generated HTML report can be opened at `coverage/index.html`.
 
-The HTML frontend coverage report is generated in the coverage directory.
+### Test Coverage Areas
+
+| Area        | Verified behavior                                                                                         |
+| ----------- | --------------------------------------------------------------------------------------------------------- |
+| Pricing     | Currency formatting, quantity-based pricing, discounts, savings, and recurring charges                    |
+| Reducer     | State updates, variant independence, quantity constraints, and immutability                               |
+| Selectors   | Product counters, category grouping, review entries, and derived totals                                   |
+| Catalogue   | Product IDs, variant IDs, valid prices, and image references                                              |
+| Persistence | Saving, restoration, invalid-data recovery, and storage failures                                          |
+| Components  | Quantity controls and accessibility attributes                                                            |
+| Integration | Builder and review synchronization, accordion navigation, subscription changes, and checkout confirmation |
+| API loading | Response validation, remote catalogue initialization, and local fallback                                  |
+| Backend     | HTTP responses, catalogue delivery, health checks, and unsupported routes                                 |
+
+## Continuous Integration
+
+GitHub Actions runs automated quality checks on pushes and pull requests targeting the main branch.
+
+The workflow includes:
+
+1. Installing locked dependencies with `npm ci`.
+2. Checking formatting with Prettier.
+3. Running Oxlint.
+4. Running frontend tests and generating coverage.
+5. Running backend API tests.
+6. Building the production application.
+
+The current workflow status is displayed through the CI badge at the top of this README.
+
+[View GitHub Actions workflow results](https://github.com/AhmedAdelAtta/EcomexpertsTask/actions)
 
 ## Design Decisions and Tradeoffs
 
 ### React Context Instead of an External State Library
 
-The application's state requirements are sufficiently contained for React Context and useReducer. An additional state-management dependency would introduce unnecessary complexity for this assessment.
+The application's state requirements are sufficiently contained for React Context and `useReducer`.
+
+This provides predictable state updates and shared access across components without introducing unnecessary state-management dependencies.
 
 ### CSS Modules Instead of a UI Framework
 
-CSS Modules provide precise styling control for reproducing the Figma design without adapting predefined component-library styles.
+CSS Modules provide precise styling control for reproducing the supplied Figma design without adapting predefined component-library styles.
 
-### Integer-Based Pricing
+Shared design tokens maintain consistency while allowing individual components to remain independently maintainable.
 
-Monetary calculations use integer cents to maintain consistent and predictable results.
+### Integer-Based Pricing and Derived State
 
-### Derived State
+Monetary values use integer cents for predictable calculations.
 
-Review entries, product counters and totals are derived from the current configuration, avoiding duplicated state and synchronization errors.
+Review entries, selected-product counts, totals, and savings are derived from the current configuration rather than duplicated in application state.
+
+This reduces synchronization issues and prevents inconsistent pricing.
+
+### Independent Product Variants
+
+Quantities are stored separately for each product variant.
+
+Changing the active variant changes the quantity displayed in the product card without modifying other variant quantities.
+
+The selected state of a product card considers all its variants, while the accordion counter represents distinct selected products rather than the total number of units.
+
+### Subscription Selection
+
+The subscription is managed through a dedicated plan selector rather than a quantity stepper in the review panel.
+
+This follows the supplied Figma presentation and reflects the business constraint that only one subscription can be selected at a time.
 
 ### Shared JSON Data Source
 
-The frontend fallback and backend API use the same catalogue files. This provides a lightweight API implementation without introducing database infrastructure.
+The backend API and frontend fallback use the same JSON configuration files.
 
-### API Initialization Before Rendering
+This provides genuine API-driven catalogue loading without introducing database infrastructure or maintaining duplicate data sources.
 
-Catalogue loading occurs before the bundle provider is mounted. This ensures saved configurations and pricing calculations are evaluated against the active catalogue.
+### API Initialization and Resilience
 
-The catalogue remains stable throughout an active shopping session.
+The catalogue is loaded before mounting the bundle provider.
+
+A centralized data module provides the active configuration to the existing reducer, selectors, pricing utilities, and persistence layer.
+
+The catalogue remains stable during an active shopping session.
+
+A three-second request timeout and local JSON fallback allow the application to remain usable when the backend is unavailable or returns an invalid response.
+
+For a larger production application, a dedicated catalogue context or dependency-injected data layer could support more complex catalogue updates.
 
 ### Explicit Persistence
 
-Configuration changes are saved only when the user selects Save my system for later, following the requested save-and-return workflow.
+Configuration changes are saved only when the user selects **Save my system for later**, following the requested save-and-return workflow.
+
+Versioning and catalogue-based validation protect the application from malformed or outdated saved configurations.
+
+### Responsive Layout Interpretation
+
+The supplied desktop and mobile references establish the visual direction.
+
+Additional expanded accordion states and intermediate responsive layouts were designed where exact references were unavailable.
+
+Touch target sizes were increased on smaller screens where necessary to improve usability.
 
 ### Prototype Boundaries
 
-Checkout is represented by a placeholder confirmation. No actual payments, financing applications, customer authentication or order processing are performed.
+The implementation focuses on the requested security bundle configuration experience and optional catalogue API.
 
-The application focuses on the requested bundle configuration experience and the optional catalogue API.
-
-## Continuous Integration
-
-GitHub Actions runs formatting checks, linting, frontend tests, backend tests and the production build on repository changes.
+Checkout is represented by a placeholder confirmation. Payment processing, financing applications, authentication, customer accounts, order fulfillment, and server-side configuration persistence are outside the assessment scope.
 
 ## Acknowledgements
 
-The interface is based on the Figma design and product assets supplied for the EcomExperts technical assessment.
+The interface is based on the Figma references and product assets supplied for the EcomExperts technical assessment.
 
-Product names, branding and third-party assets remain the property of their respective owners.
+Product names, branding, and third-party assets remain the property of their respective owners.
 
 This project is an assessment prototype and is not an official Wyze commerce application.

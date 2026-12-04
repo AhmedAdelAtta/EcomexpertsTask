@@ -10,15 +10,15 @@ The project also includes the optional backend API requirement, implemented usin
 
 ### Desktop
 
-![Desktop bundle builder](docs/screenshots/desktop-1.png)
+![Desktop bundle builder](docs/screenshots/desktop-1.jpeg)
 
 ### Alternative Desktop Layout
 
-![Alternative desktop layout](docs/screenshots/desktop-2.png)
+![Alternative desktop layout](docs/screenshots/desktop-2.jpeg)
 
 ### Mobile
 
-![Mobile bundle builder](docs/screenshots/mobile.png)
+![Mobile bundle builder](docs/screenshots/mobile.jpeg)
 
 ## Features
 

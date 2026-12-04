@@ -1,8 +1,12 @@
 {
-  "name": "ecomexperts-bundle-builder-js",
+  "name": "ecomexperts-bundle-builder",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "A responsive security bundle builder with React, Express and persistent configuration.",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite",
     "dev:server": "node --watch server/index.js",

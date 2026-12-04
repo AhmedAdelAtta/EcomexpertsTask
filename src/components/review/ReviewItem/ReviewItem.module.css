@@ -1,0 +1,160 @@
+.row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(46px, auto);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.thumbnail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.productInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.name {
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.variantName {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: 1.2;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.planRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.planBrand {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.planIcon {
+  color: #4686c6;
+}
+
+.planName {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+.planName strong {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (max-width: 767px) {
+  .row {
+    gap: 8px;
+  }
+
+  .thumbnail {
+    width: 44px;
+    height: 44px;
+  }
+
+  .product {
+    gap: 8px;
+  }
+
+  .name {
+    font-size: 14px;
+  }
+
+  .planName {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .row {
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .thumbnail {
+    width: 40px;
+    height: 40px;
+  }
+
+  .product {
+    gap: 8px;
+  }
+
+  .name {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 359px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+    row-gap: 8px;
+  }
+
+  .product {
+    grid-column: 1 / -1;
+  }
+
+  .quantity {
+    justify-self: start;
+    margin-left: 42px;
+  }
+
+  .name {
+    font-size: 13px;
+  }
+
+  .planName {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "cameras",
+    "number": 1,
+    "title": "Choose your cameras",
+    "icon": "camera",
+    "nextStepId": "plan"
+  },
+  {
+    "id": "plan",
+    "number": 2,
+    "title": "Choose your plan",
+    "icon": "shield",
+    "nextStepId": "sensors"
+  },
+  {
+    "id": "sensors",
+    "number": 3,
+    "title": "Choose your sensors",
+    "icon": "sensor",
+    "description": "Extend your security system with sensors for additional areas of your home.",
+    "note": "One Sense Hub is included free with your system.",
+    "nextStepId": "accessories"
+  },
+  {
+    "id": "accessories",
+    "number": 4,
+    "title": "Add extra protection",
+    "icon": "protection",
+    "description": "Customize your system with accessories that complement your security cameras.",
+    "nextStepId": null
+  }
+]

@@ -1,0 +1,90 @@
+.priceDisplay {
+  display: inline-flex;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.vertical {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.horizontal {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.compareAtPrice {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+.price {
+  color: var(--color-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+}
+
+.card .compareAtPrice {
+  color: var(--color-discount);
+}
+
+.card .price {
+  color: var(--color-text-secondary);
+}
+
+.card .compareAtPrice,
+.card .price {
+  font-size: var(--font-size-card-price);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-product);
+}
+
+.review .compareAtPrice {
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.1;
+}
+
+.review .price {
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.1;
+}
+
+.total .compareAtPrice {
+  font-size: 18px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+}
+
+.total .price {
+  font-size: 24px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+}
+
+@media (max-width: 767px) {
+  .total .price {
+    font-size: 28px;
+  }
+
+  .total .compareAtPrice {
+    font-size: 18px;
+  }
+
+  .review .compareAtPrice {
+    font-size: 12px;
+  }
+
+  .review .price {
+    font-size: 15px;
+  }
+}

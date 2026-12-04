@@ -1,0 +1,151 @@
+.step {
+  min-width: 0;
+  background-color: var(--color-white);
+}
+
+.open {
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary-light);
+}
+
+.eyebrow {
+  padding: 10px 16px 6px;
+  border-bottom: 1px solid #a0a0a0;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 66px;
+  padding: 16px;
+  border: 0;
+  border-bottom: 1px solid #a0a0a0;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.open .trigger {
+  min-height: 60px;
+  border-bottom-color: transparent;
+}
+
+.stepIcon {
+  color: var(--color-text-secondary);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-step-title);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.selectedCount {
+  display: none;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.open .selectedCount {
+  display: inline;
+}
+
+.panel {
+  padding: 0 16px 20px;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+@media (max-width: 767px) {
+  .open {
+    border-radius: 0;
+  }
+
+  .eyebrow {
+    padding: 10px 16px;
+    font-size: 11px;
+  }
+
+  .trigger {
+    gap: 8px;
+    min-height: 64px;
+    padding: 16px;
+  }
+
+  .title {
+    font-size: 19px;
+    line-height: 1.2;
+  }
+
+  .selectedCount {
+    display: inline;
+    font-size: 13px;
+  }
+
+  .panel {
+    padding: 0 16px 20px;
+  }
+}
+
+@media (max-width: 359px) {
+  .trigger {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+
+  .title {
+    font-size: 17px;
+  }
+
+  .selectedCount {
+    font-size: 11px;
+  }
+}
+
+.navigation button {
+  min-height: 38px;
+  padding: 7px 24px;
+  border-radius: 7px;
+  line-height: 1.2;
+}
+
+@media (max-width: 767px) {
+  .navigation button {
+    min-height: 46px;
+  }
+}
+
+.trigger {
+  scroll-margin-top: 16px;
+}

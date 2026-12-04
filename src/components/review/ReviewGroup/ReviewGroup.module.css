@@ -1,0 +1,39 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block: 14px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.heading {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 767px) {
+  .group {
+    padding-block: 16px;
+    gap: 12px;
+  }
+
+  .heading {
+    font-size: 13px;
+  }
+
+  .items {
+    gap: 12px;
+  }
+}

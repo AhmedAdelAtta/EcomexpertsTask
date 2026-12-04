@@ -1,0 +1,105 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  background-color: var(--color-control);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.control svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.control:not(:disabled):hover {
+  background-color: var(--color-disabled);
+}
+
+.control:disabled {
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+  background-color: var(--color-white);
+  opacity: 0.7;
+}
+
+.quantity {
+  min-width: 12px;
+  text-align: center;
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.card .quantity {
+  font-size: var(--font-size-card-quantity);
+  letter-spacing: var(--letter-spacing-product);
+}
+
+.review .quantity {
+  font-size: 14px;
+}
+
+.review .control {
+  background-color: var(--color-white);
+}
+
+.review .control:disabled {
+  background-color: var(--color-control);
+}
+
+/* Touch-friendly controls on tablets */
+@media (max-width: 1199px) and (pointer: coarse) {
+  .control {
+    width: 32px;
+    height: 32px;
+  }
+
+  .control svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .control {
+    width: 36px;
+    height: 36px;
+  }
+
+  .control svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .card .quantity {
+    font-size: 14px;
+  }
+
+  .review .quantity {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .stepper {
+    gap: 4px;
+  }
+}

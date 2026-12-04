@@ -1,0 +1,19 @@
+{
+  "currency": "USD",
+  "locale": "en-US",
+  "shipping": {
+    "name": "Fast Shipping",
+    "price": 0,
+    "compareAtPrice": 599
+  },
+  "guarantee": {
+    "image": "satisfaction-guarantee.png",
+    "title": "30-day hassle-free returns",
+    "description": "If you're not totally in love with the product, we will refund you 100%."
+  },
+  "financing": {
+    "label": "as low as $19.19/mo",
+    "illustrative": true
+  },
+  "includeFirstMonthInTotal": true
+}

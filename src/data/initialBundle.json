@@ -1,0 +1,29 @@
+{
+  "activeStep": "cameras",
+  "activeVariants": {
+    "cam-v4": "white",
+    "cam-pan-v3": "white",
+    "cam-floodlight-v2": "white",
+    "battery-cam-pro": "white"
+  },
+  "quantities": {
+    "cam-v4": {
+      "white": 1
+    },
+    "cam-pan-v3": {
+      "white": 2
+    },
+    "cam-unlimited": {
+      "default": 1
+    },
+    "sense-motion-sensor": {
+      "default": 2
+    },
+    "sense-hub": {
+      "default": 1
+    },
+    "microsd-256gb": {
+      "default": 2
+    }
+  }
+}

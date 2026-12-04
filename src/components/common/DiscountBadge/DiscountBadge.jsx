@@ -1,4 +1,4 @@
-import styles from './DiscountBadge.module.css';
+import styles from "./DiscountBadge.module.css";
 
 export default function DiscountBadge({ children }) {
   if (!children) {

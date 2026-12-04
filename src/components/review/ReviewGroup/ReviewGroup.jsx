@@ -1,6 +1,6 @@
-import ReviewItem from '../ReviewItem/ReviewItem';
+import ReviewItem from "../ReviewItem/ReviewItem";
 
-import styles from './ReviewGroup.module.css';
+import styles from "./ReviewGroup.module.css";
 
 export default function ReviewGroup({ group }) {
   const productCounts = group.items.reduce((counts, item) => {
@@ -20,7 +20,7 @@ export default function ReviewGroup({ group }) {
             item={item}
             showVariant={
               productCounts[item.productId] > 1 ||
-              Boolean(item.variantId !== 'white' && item.variantName)
+              Boolean(item.variantId !== "white" && item.variantName)
             }
           />
         ))}

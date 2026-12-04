@@ -1,8 +1,8 @@
-import products from '../data/products.json';
+import { products } from "../data/bundleData";
 
-import { getProductVariants, getProductsByStep } from './catalog';
+import { getProductVariants, getProductsByStep } from "./catalog";
 
-import { calculateLinePricing, calculateBundleTotals } from './pricing';
+import { calculateLinePricing, calculateBundleTotals } from "./pricing";
 
 export function getQuantity(state, productId, variantId) {
   return state.quantities[productId]?.[variantId] ?? 0;
@@ -11,7 +11,10 @@ export function getQuantity(state, productId, variantId) {
 export function getProductQuantity(state, productId) {
   const variants = state.quantities[productId] ?? {};
 
-  return Object.values(variants).reduce((total, quantity) => total + quantity, 0);
+  return Object.values(variants).reduce(
+    (total, quantity) => total + quantity,
+    0,
+  );
 }
 
 export function isProductSelected(state, productId) {
@@ -29,7 +32,9 @@ export function getActiveVariantId(state, product) {
 }
 
 export function getStepSelectedCount(state, stepId) {
-  return getProductsByStep(stepId).filter((product) => isProductSelected(state, product.id)).length;
+  return getProductsByStep(stepId).filter((product) =>
+    isProductSelected(state, product.id),
+  ).length;
 }
 
 export function getReviewItems(state) {
@@ -57,7 +62,11 @@ export function getReviewItems(state) {
           minQuantity: product.minQuantity ?? 0,
           maxQuantity: product.maxQuantity ?? Infinity,
           billingInterval: product.billingInterval ?? null,
-          image: variant.thumbnail ?? variant.image ?? product.thumbnail ?? product.image,
+          image:
+            variant.thumbnail ??
+            variant.image ??
+            product.thumbnail ??
+            product.image,
           ...pricing,
         },
       ];
@@ -66,7 +75,7 @@ export function getReviewItems(state) {
 }
 
 export function getGroupedReviewItems(items) {
-  const categoryOrder = ['Cameras', 'Sensors', 'Accessories', 'Plan'];
+  const categoryOrder = ["Cameras", "Sensors", "Accessories", "Plan"];
 
   return categoryOrder
     .map((category) => ({

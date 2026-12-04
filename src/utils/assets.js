@@ -1,7 +1,7 @@
-const images = import.meta.glob('../assets/images/*.png', {
+const images = import.meta.glob("../assets/images/*.png", {
   eager: true,
-  query: '?url',
-  import: 'default',
+  query: "?url",
+  import: "default",
 });
 
 export function getImageUrl(filename) {

@@ -1,23 +1,30 @@
-import { formatCurrency } from '../../../utils/pricing';
+import { formatCurrency } from "../../../utils/pricing";
 
-import styles from './PriceDisplay.module.css';
+import styles from "./PriceDisplay.module.css";
 
 export default function PriceDisplay({
   price,
   compareAtPrice,
   billingInterval = null,
-  variant = 'card',
-  orientation = 'vertical',
+  variant = "card",
+  orientation = "vertical",
   showFree = true,
 }) {
   const hasDiscount = compareAtPrice != null && compareAtPrice > price;
 
-  const suffix = billingInterval === 'month' ? '/mo' : '';
+  const suffix = billingInterval === "month" ? "/mo" : "";
 
-  const formattedPrice = price === 0 && showFree ? 'FREE' : `${formatCurrency(price)}${suffix}`;
+  const formattedPrice =
+    price === 0 && showFree ? "FREE" : `${formatCurrency(price)}${suffix}`;
 
   return (
-    <div className={[styles.priceDisplay, styles[variant], styles[orientation]].join(' ')}>
+    <div
+      className={[
+        styles.priceDisplay,
+        styles[variant],
+        styles[orientation],
+      ].join(" ")}
+    >
       {hasDiscount && (
         <del
           className={styles.compareAtPrice}
@@ -28,7 +35,10 @@ export default function PriceDisplay({
         </del>
       )}
 
-      <span className={styles.price} aria-label={`Current price: ${formattedPrice}`}>
+      <span
+        className={styles.price}
+        aria-label={`Current price: ${formattedPrice}`}
+      >
         {formattedPrice}
       </span>
     </div>

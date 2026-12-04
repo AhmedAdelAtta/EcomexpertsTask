@@ -1,22 +1,23 @@
-import ProductCard from '../ProductCard/ProductCard';
+import ProductCard from "../ProductCard/ProductCard";
 
-import styles from './ProductGrid.module.css';
+import styles from "./ProductGrid.module.css";
 
 export default function ProductGrid({ products }) {
   const isSingleProduct = products.length === 1;
 
   const isCameraGrid =
-    products.length > 0 && products.every((product) => product.stepId === 'cameras');
+    products.length > 0 &&
+    products.every((product) => product.stepId === "cameras");
 
   return (
     <div
       className={[
         styles.grid,
-        isSingleProduct ? styles.single : '',
-        isCameraGrid ? styles.cameraGrid : '',
+        isSingleProduct ? styles.single : "",
+        isCameraGrid ? styles.cameraGrid : "",
       ]
         .filter(Boolean)
-        .join(' ')}
+        .join(" ")}
     >
       {products.map((product) => (
         <div className={styles.item} key={product.id}>

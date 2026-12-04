@@ -1,101 +1,101 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from "vitest";
 
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, within } from "@testing-library/react";
 
-import userEvent from '@testing-library/user-event';
+import userEvent from "@testing-library/user-event";
 
-import App from '../../App';
+import App from "../../App";
 
-import BundleProvider from '../../context/BundleProvider';
+import BundleProvider from "../../context/BundleProvider";
 
 function renderApp() {
   return render(
     <BundleProvider>
       <App />
-    </BundleProvider>
+    </BundleProvider>,
   );
 }
 
 function getBuilder() {
-  return screen.getByRole('region', {
-    name: 'Build your security system',
+  return screen.getByRole("region", {
+    name: "Build your security system",
   });
 }
 
 function getReview() {
-  return screen.getByRole('complementary', {
-    name: 'Your security system',
+  return screen.getByRole("complementary", {
+    name: "Your security system",
   });
 }
 
 function getStepper(container, label) {
-  return within(container).getByRole('group', {
+  return within(container).getByRole("group", {
     name: `${label} quantity`,
   });
 }
 
-describe('Bundle Builder integration', () => {
-  it('opens the camera step on initial load', () => {
+describe("Bundle Builder integration", () => {
+  it("opens the camera step on initial load", () => {
     renderApp();
 
     expect(
-      screen.getByRole('button', {
+      screen.getByRole("button", {
         name: /choose your cameras/i,
-      })
-    ).toHaveAttribute('aria-expanded', 'true');
+      }),
+    ).toHaveAttribute("aria-expanded", "true");
 
     expect(
-      screen.getByRole('button', {
+      screen.getByRole("button", {
         name: /^choose your plan/i,
-      })
-    ).toHaveAttribute('aria-expanded', 'false');
+      }),
+    ).toHaveAttribute("aria-expanded", "false");
   });
 
-  it('renders the initial checkout total', () => {
+  it("renders the initial checkout total", () => {
     renderApp();
 
-    expect(within(getReview()).getByText('$209.87')).toBeInTheDocument();
+    expect(within(getReview()).getByText("$209.87")).toBeInTheDocument();
   });
 
-  it('synchronizes quantities from builder to review', async () => {
+  it("synchronizes quantities from builder to review", async () => {
     const user = userEvent.setup();
 
     renderApp();
 
-    const builderStepper = getStepper(getBuilder(), 'Wyze Cam v4 — White');
+    const builderStepper = getStepper(getBuilder(), "Wyze Cam v4 — White");
 
     await user.click(
-      within(builderStepper).getByRole('button', {
+      within(builderStepper).getByRole("button", {
         name: /increase/i,
-      })
+      }),
     );
 
-    const reviewStepper = getStepper(getReview(), 'Wyze Cam v4 — White');
+    const reviewStepper = getStepper(getReview(), "Wyze Cam v4 — White");
 
-    expect(within(reviewStepper).getByText('2')).toBeInTheDocument();
+    expect(within(reviewStepper).getByText("2")).toBeInTheDocument();
 
-    expect(within(getReview()).getByText('$237.85')).toBeInTheDocument();
+    expect(within(getReview()).getByText("$237.85")).toBeInTheDocument();
   });
 
-  it('synchronizes quantities from review to builder', async () => {
+  it("synchronizes quantities from review to builder", async () => {
     const user = userEvent.setup();
 
     renderApp();
 
-    const reviewStepper = getStepper(getReview(), 'Wyze Cam v4 — White');
+    const reviewStepper = getStepper(getReview(), "Wyze Cam v4 — White");
 
     await user.click(
-      within(reviewStepper).getByRole('button', {
+      within(reviewStepper).getByRole("button", {
         name: /increase/i,
-      })
+      }),
     );
 
-    const builderStepper = getStepper(getBuilder(), 'Wyze Cam v4 — White');
+    const builderStepper = getStepper(getBuilder(), "Wyze Cam v4 — White");
 
-    expect(within(builderStepper).getByText('2')).toBeInTheDocument();
+    expect(within(builderStepper).getByText("2")).toBeInTheDocument();
   });
 
-  it('maintains independent quantities for camera variants', async () => {
+  it("maintains independent quantities for camera variants", async () => {
     const user = userEvent.setup();
 
     renderApp();
@@ -103,225 +103,232 @@ describe('Bundle Builder integration', () => {
     const builder = getBuilder();
 
     await user.click(
-      within(builder).getByRole('button', {
-        name: 'Wyze Cam v4 — Black',
-      })
+      within(builder).getByRole("button", {
+        name: "Wyze Cam v4 — Black",
+      }),
     );
 
-    const blackStepper = getStepper(builder, 'Wyze Cam v4 — Black');
+    const blackStepper = getStepper(builder, "Wyze Cam v4 — Black");
 
-    expect(within(blackStepper).getByText('0')).toBeInTheDocument();
+    expect(within(blackStepper).getByText("0")).toBeInTheDocument();
 
     await user.click(
-      within(blackStepper).getByRole('button', {
+      within(blackStepper).getByRole("button", {
         name: /increase/i,
-      })
+      }),
     );
 
-    expect(getStepper(getReview(), 'Wyze Cam v4 — Black')).toBeInTheDocument();
+    expect(getStepper(getReview(), "Wyze Cam v4 — Black")).toBeInTheDocument();
 
-    expect(getStepper(getReview(), 'Wyze Cam v4 — White')).toBeInTheDocument();
+    expect(getStepper(getReview(), "Wyze Cam v4 — White")).toBeInTheDocument();
 
     await user.click(
-      within(builder).getByRole('button', {
-        name: 'Wyze Cam v4 — White',
-      })
+      within(builder).getByRole("button", {
+        name: "Wyze Cam v4 — White",
+      }),
     );
 
-    expect(within(getStepper(builder, 'Wyze Cam v4 — White')).getByText('1')).toBeInTheDocument();
+    expect(
+      within(getStepper(builder, "Wyze Cam v4 — White")).getByText("1"),
+    ).toBeInTheDocument();
   });
 
-  it('advances to the plan step', async () => {
+  it("advances to the plan step", async () => {
     const user = userEvent.setup();
 
     renderApp();
 
     await user.click(
-      screen.getByRole('button', {
-        name: 'Next: Choose your plan',
-      })
+      screen.getByRole("button", {
+        name: "Next: Choose your plan",
+      }),
     );
 
     expect(
-      screen.getByRole('button', {
+      screen.getByRole("button", {
         name: /^choose your plan/i,
-      })
-    ).toHaveAttribute('aria-expanded', 'true');
+      }),
+    ).toHaveAttribute("aria-expanded", "true");
 
     expect(
-      screen.getByRole('button', {
+      screen.getByRole("button", {
         name: /choose your cameras/i,
-      })
-    ).toHaveAttribute('aria-expanded', 'false');
+      }),
+    ).toHaveAttribute("aria-expanded", "false");
   });
 
-  it('updates the total when the plan is removed', async () => {
+  it("updates the total when the plan is removed", async () => {
     const user = userEvent.setup();
 
     renderApp();
 
     await user.click(
-      screen.getByRole('button', {
+      screen.getByRole("button", {
         name: /^choose your plan/i,
-      })
+      }),
     );
 
     await user.click(
-      screen.getByRole('radio', {
-        name: 'No subscription',
-      })
+      screen.getByRole("radio", {
+        name: "No subscription",
+      }),
     );
 
-    expect(within(getReview()).getByText('$199.88')).toBeInTheDocument();
+    expect(within(getReview()).getByText("$199.88")).toBeInTheDocument();
 
     expect(
-      within(getReview()).queryByRole('heading', {
-        name: 'Plan',
-      })
+      within(getReview()).queryByRole("heading", {
+        name: "Plan",
+      }),
     ).not.toBeInTheDocument();
   });
 
-  it('saves and restores the configured bundle', async () => {
+  it("saves and restores the configured bundle", async () => {
     const user = userEvent.setup();
 
     const { unmount } = renderApp();
 
     await user.click(
-      within(getStepper(getBuilder(), 'Wyze Cam v4 — White')).getByRole('button', {
-        name: /increase/i,
-      })
+      within(getStepper(getBuilder(), "Wyze Cam v4 — White")).getByRole(
+        "button",
+        {
+          name: /increase/i,
+        },
+      ),
     );
 
     await user.click(
-      screen.getByRole('button', {
-        name: 'Save my system for later',
-      })
+      screen.getByRole("button", {
+        name: "Save my system for later",
+      }),
     );
 
-    expect(screen.getByText('Your system has been saved successfully.')).toBeInTheDocument();
+    expect(
+      screen.getByText("Your system has been saved successfully."),
+    ).toBeInTheDocument();
 
     unmount();
 
     renderApp();
 
     expect(
-      within(getStepper(getBuilder(), 'Wyze Cam v4 — White')).getByText('2')
+      within(getStepper(getBuilder(), "Wyze Cam v4 — White")).getByText("2"),
     ).toBeInTheDocument();
 
-    expect(within(getReview()).getByText('$237.85')).toBeInTheDocument();
+    expect(within(getReview()).getByText("$237.85")).toBeInTheDocument();
   });
 
-  it('shows a checkout confirmation', async () => {
+  it("shows a checkout confirmation", async () => {
     const user = userEvent.setup();
 
-    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
+    const alertSpy = vi.spyOn(window, "alert").mockImplementation(() => {});
 
     renderApp();
 
     await user.click(
-      screen.getByRole('button', {
-        name: 'Checkout',
-      })
+      screen.getByRole("button", {
+        name: "Checkout",
+      }),
     );
 
     expect(alertSpy).toHaveBeenCalledTimes(1);
   });
 
-  it('allows the shopper to restore a removed subscription', async () => {
+  it("allows the shopper to restore a removed subscription", async () => {
     const user = userEvent.setup();
 
     renderApp();
 
     await user.click(
-      screen.getByRole('button', {
+      screen.getByRole("button", {
         name: /^choose your plan/i,
-      })
+      }),
     );
 
     await user.click(
-      screen.getByRole('radio', {
-        name: 'No subscription',
-      })
+      screen.getByRole("radio", {
+        name: "No subscription",
+      }),
     );
 
-    expect(within(getReview()).getByText('$199.88')).toBeInTheDocument();
+    expect(within(getReview()).getByText("$199.88")).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole('radio', {
-        name: 'Cam Unlimited',
-      })
+      screen.getByRole("radio", {
+        name: "Cam Unlimited",
+      }),
     );
 
-    expect(within(getReview()).getByText('$209.87')).toBeInTheDocument();
+    expect(within(getReview()).getByText("$209.87")).toBeInTheDocument();
 
     expect(
-      within(getReview()).getByRole('heading', {
-        name: 'Plan',
-      })
+      within(getReview()).getByRole("heading", {
+        name: "Plan",
+      }),
     ).toBeInTheDocument();
   });
 
-  it('removes a product when its quantity reaches zero', async () => {
+  it("removes a product when its quantity reaches zero", async () => {
     const user = userEvent.setup();
 
     renderApp();
 
-    const reviewStepper = getStepper(getReview(), 'Wyze Cam v4 — White');
+    const reviewStepper = getStepper(getReview(), "Wyze Cam v4 — White");
 
     await user.click(
-      within(reviewStepper).getByRole('button', {
+      within(reviewStepper).getByRole("button", {
         name: /decrease/i,
-      })
+      }),
     );
 
     expect(
-      within(getReview()).queryByRole('group', {
-        name: 'Wyze Cam v4 — White quantity',
-      })
+      within(getReview()).queryByRole("group", {
+        name: "Wyze Cam v4 — White quantity",
+      }),
     ).not.toBeInTheDocument();
 
     expect(
-      within(getStepper(getBuilder(), 'Wyze Cam v4 — White')).getByText('0')
+      within(getStepper(getBuilder(), "Wyze Cam v4 — White")).getByText("0"),
     ).toBeInTheDocument();
 
-    expect(within(getReview()).getByText('$181.89')).toBeInTheDocument();
+    expect(within(getReview()).getByText("$181.89")).toBeInTheDocument();
   });
 
-  it('updates the review when a builder quantity is decreased', async () => {
+  it("updates the review when a builder quantity is decreased", async () => {
     const user = userEvent.setup();
 
     renderApp();
 
-    const builderStepper = getStepper(getBuilder(), 'Wyze Cam Pan v3 — White');
+    const builderStepper = getStepper(getBuilder(), "Wyze Cam Pan v3 — White");
 
     await user.click(
-      within(builderStepper).getByRole('button', {
+      within(builderStepper).getByRole("button", {
         name: /decrease/i,
-      })
+      }),
     );
 
     expect(
-      within(getStepper(getReview(), 'Wyze Cam Pan v3 — White')).getByText('1')
+      within(getStepper(getReview(), "Wyze Cam Pan v3 — White")).getByText("1"),
     ).toBeInTheDocument();
 
-    expect(within(getReview()).getByText('$174.89')).toBeInTheDocument();
+    expect(within(getReview()).getByText("$174.89")).toBeInTheDocument();
   });
 
-  it('focuses the review panel after completing the builder', async () => {
+  it("focuses the review panel after completing the builder", async () => {
     const user = userEvent.setup();
 
     renderApp();
 
     await user.click(
-      screen.getByRole('button', {
+      screen.getByRole("button", {
         name: /^add extra protection/i,
-      })
+      }),
     );
 
     await user.click(
-      screen.getByRole('button', {
-        name: 'Review your system',
-      })
+      screen.getByRole("button", {
+        name: "Review your system",
+      }),
     );
 
     expect(getReview()).toHaveFocus();
@@ -329,23 +336,25 @@ describe('Bundle Builder integration', () => {
     expect(Element.prototype.scrollIntoView).toHaveBeenCalled();
   });
 
-  it('shows an error when the bundle cannot be saved', async () => {
+  it("shows an error when the bundle cannot be saved", async () => {
     const user = userEvent.setup();
 
     renderApp();
 
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('Storage unavailable');
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("Storage unavailable");
     });
 
     await user.click(
-      screen.getByRole('button', {
-        name: 'Save my system for later',
-      })
+      screen.getByRole("button", {
+        name: "Save my system for later",
+      }),
     );
 
     expect(screen.getByText(/unable to save your system/i)).toBeInTheDocument();
 
-    expect(screen.queryByText('Your system has been saved successfully.')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Your system has been saved successfully."),
+    ).not.toBeInTheDocument();
   });
 });

@@ -1,7 +1,7 @@
-import Button from '../../common/Button/Button';
-import Icon from '../../common/Icon/Icon';
+import Button from "../../common/Button/Button";
+import Icon from "../../common/Icon/Icon";
 
-import styles from './AccordionStep.module.css';
+import styles from "./AccordionStep.module.css";
 
 export default function AccordionStep({
   step,
@@ -18,7 +18,11 @@ export default function AccordionStep({
   const panelId = `step-${step.id}-panel`;
 
   return (
-    <section className={[styles.step, isOpen ? styles.open : ''].filter(Boolean).join(' ')}>
+    <section
+      className={[styles.step, isOpen ? styles.open : ""]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <div className={styles.eyebrow}>
         Step {step.number} of {totalSteps}
       </div>
@@ -37,9 +41,11 @@ export default function AccordionStep({
           <span className={styles.title}>{step.title}</span>
 
           <span className={styles.status}>
-            <span className={styles.selectedCount}>{selectedCount} selected</span>
+            <span className={styles.selectedCount}>
+              {selectedCount} selected
+            </span>
 
-            <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={16} />
+            <Icon name={isOpen ? "chevron-up" : "chevron-down"} size={16} />
           </span>
         </button>
       </h2>
@@ -56,8 +62,11 @@ export default function AccordionStep({
             {children}
 
             <div className={styles.navigation}>
-              <Button variant="outline" onClick={nextStep ? onNext : onComplete}>
-                {nextStep ? `Next: ${nextStep.title}` : 'Review your system'}
+              <Button
+                variant="outline"
+                onClick={nextStep ? onNext : onComplete}
+              >
+                {nextStep ? `Next: ${nextStep.title}` : "Review your system"}
               </Button>
             </div>
           </>

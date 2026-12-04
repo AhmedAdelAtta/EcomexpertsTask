@@ -1,23 +1,25 @@
-import initialBundle from '../data/initialBundle.json';
-import products from '../data/products.json';
-import steps from '../data/steps.json';
+import { initialBundle, products, steps } from "../data/bundleData";
 
-import { getProductVariants, getQuantityLimits } from './catalog';
+import { getProductVariants, getQuantityLimits } from "./catalog";
 
-export const STORAGE_KEY = 'ecomexperts-security-bundle';
+export const STORAGE_KEY = "ecomexperts-security-bundle";
 
 const STORAGE_VERSION = 1;
 
 function isObject(value) {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
+  return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
 function getDefaultBundle() {
-  return structuredClone(initialBundle);
+  return validateBundleState(initialBundle) ?? structuredClone(initialBundle);
 }
 
 export function validateBundleState(state) {
-  if (!isObject(state) || !isObject(state.quantities) || !isObject(state.activeVariants)) {
+  if (
+    !isObject(state) ||
+    !isObject(state.quantities) ||
+    !isObject(state.activeVariants)
+  ) {
     return null;
   }
 
@@ -36,7 +38,9 @@ export function validateBundleState(state) {
       const savedQuantity = savedQuantities?.[variant.id];
 
       const validQuantity =
-        Number.isSafeInteger(savedQuantity) && savedQuantity >= 0 ? savedQuantity : 0;
+        Number.isSafeInteger(savedQuantity) && savedQuantity >= 0
+          ? savedQuantity
+          : 0;
 
       const quantity = Math.min(max, Math.max(min, validQuantity));
 
@@ -52,14 +56,19 @@ export function validateBundleState(state) {
     if (product.variants?.length) {
       const savedVariantId = state.activeVariants[product.id];
 
-      const isValidVariant = variants.some((variant) => variant.id === savedVariantId);
+      const isValidVariant = variants.some(
+        (variant) => variant.id === savedVariantId,
+      );
 
-      activeVariants[product.id] = isValidVariant ? savedVariantId : variants[0].id;
+      activeVariants[product.id] = isValidVariant
+        ? savedVariantId
+        : variants[0].id;
     }
   }
 
   const isValidStep =
-    state.activeStep === null || steps.some((step) => step.id === state.activeStep);
+    state.activeStep === null ||
+    steps.some((step) => step.id === state.activeStep);
 
   return {
     quantities,

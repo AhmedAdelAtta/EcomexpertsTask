@@ -1,18 +1,18 @@
-import steps from '../../../data/steps.json';
+import { steps } from "../../../data/bundleData";
 
-import { useBundle } from '../../../hooks/useBundle';
+import { useBundle } from "../../../hooks/useBundle";
 
-import { getProductsByStep } from '../../../utils/catalog';
+import { getProductsByStep } from "../../../utils/catalog";
 
-import { getStepSelectedCount } from '../../../utils/bundleSelectors';
+import { getStepSelectedCount } from "../../../utils/bundleSelectors";
 
-import AccordionStep from '../AccordionStep/AccordionStep';
-import ProductGrid from '../ProductGrid/ProductGrid';
-import PlanSelector from '../PlanSelector/PlanSelector';
+import AccordionStep from "../AccordionStep/AccordionStep";
+import ProductGrid from "../ProductGrid/ProductGrid";
+import PlanSelector from "../PlanSelector/PlanSelector";
 
-import styles from './BundleBuilder.module.css';
+import styles from "./BundleBuilder.module.css";
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 export default function BundleBuilder({ onComplete }) {
   const { state, toggleStep, openStep } = useBundle();
@@ -37,14 +37,16 @@ export default function BundleBuilder({ onComplete }) {
 
     if (!trigger) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     trigger.focus({ preventScroll: true });
 
-    if (window.matchMedia('(max-width: 1199px)').matches) {
+    if (window.matchMedia("(max-width: 1199px)").matches) {
       trigger.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        block: 'start',
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start",
       });
     }
   }, [state.activeStep]);
@@ -75,11 +77,13 @@ export default function BundleBuilder({ onComplete }) {
               onNext={() => handleNext(step.nextStepId)}
               onComplete={onComplete}
             >
-              {step.id === 'plan' ? (
+              {step.id === "plan" ? (
                 <PlanSelector />
               ) : (
                 <div className={styles.stepContent}>
-                  {step.description && <p className={styles.description}>{step.description}</p>}
+                  {step.description && (
+                    <p className={styles.description}>{step.description}</p>
+                  )}
 
                   <ProductGrid products={products} />
 

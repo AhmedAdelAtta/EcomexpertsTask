@@ -1,20 +1,22 @@
-import { useBundle } from '../../../hooks/useBundle';
-import { getImageUrl } from '../../../utils/assets';
+import { useBundle } from "../../../hooks/useBundle";
+import { getImageUrl } from "../../../utils/assets";
 
-import QuantityStepper from '../../common/QuantityStepper/QuantityStepper';
-import PriceDisplay from '../../common/PriceDisplay/PriceDisplay';
-import Icon from '../../common/Icon/Icon';
+import QuantityStepper from "../../common/QuantityStepper/QuantityStepper";
+import PriceDisplay from "../../common/PriceDisplay/PriceDisplay";
+import Icon from "../../common/Icon/Icon";
 
-import styles from './ReviewItem.module.css';
+import styles from "./ReviewItem.module.css";
 
 export default function ReviewItem({ item, showVariant = false }) {
   const { incrementQuantity, decrementQuantity } = useBundle();
 
   const imageUrl = getImageUrl(item.image);
 
-  const label = item.variantName ? `${item.name} — ${item.variantName}` : item.name;
+  const label = item.variantName
+    ? `${item.name} — ${item.variantName}`
+    : item.name;
 
-  const isPlan = item.billingInterval === 'month';
+  const isPlan = item.billingInterval === "month";
 
   if (isPlan) {
     return (
@@ -47,7 +49,7 @@ export default function ReviewItem({ item, showVariant = false }) {
         <div className={styles.productInfo}>
           <span className={styles.name}>
             {item.name}
-            {item.required ? ' (Required)' : ''}
+            {item.required ? " (Required)" : ""}
           </span>
 
           {showVariant && item.variantName && (
@@ -68,7 +70,11 @@ export default function ReviewItem({ item, showVariant = false }) {
         />
       </div>
 
-      <PriceDisplay price={item.total} compareAtPrice={item.originalTotal} variant="review" />
+      <PriceDisplay
+        price={item.total}
+        compareAtPrice={item.originalTotal}
+        variant="review"
+      />
     </li>
   );
 }

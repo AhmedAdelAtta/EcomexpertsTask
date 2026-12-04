@@ -1,18 +1,17 @@
-import settings from '../data/bundleSettings.json';
-
-const currencyFormatter = new Intl.NumberFormat(settings.locale, {
-  style: 'currency',
-  currency: settings.currency,
-});
+import { settings } from "../data/bundleData";
 
 export function formatCurrency(amountInCents) {
-  return currencyFormatter.format(amountInCents / 100);
+  return new Intl.NumberFormat(settings.locale, {
+    style: "currency",
+    currency: settings.currency,
+  }).format(amountInCents / 100);
 }
 
 export function getUnitPricing(product, variant) {
   const price = variant?.price ?? product.price;
 
-  const compareAtPrice = variant?.compareAtPrice ?? product.compareAtPrice ?? price;
+  const compareAtPrice =
+    variant?.compareAtPrice ?? product.compareAtPrice ?? price;
 
   return {
     price,
@@ -42,7 +41,7 @@ export function calculateBundleTotals(items) {
   let originalMonthlyTotal = 0;
 
   for (const item of items) {
-    if (item.billingInterval === 'month') {
+    if (item.billingInterval === "month") {
       monthlyTotal += item.total;
       originalMonthlyTotal += item.originalTotal;
     } else {
@@ -53,14 +52,19 @@ export function calculateBundleTotals(items) {
 
   const shipping = settings.shipping.price;
 
-  const originalShipping = Math.max(shipping, settings.shipping.compareAtPrice ?? shipping);
+  const originalShipping = Math.max(
+    shipping,
+    settings.shipping.compareAtPrice ?? shipping,
+  );
 
   const includePlan = settings.includeFirstMonthInTotal;
 
   const total = subtotal + shipping + (includePlan ? monthlyTotal : 0);
 
   const originalTotal =
-    originalSubtotal + originalShipping + (includePlan ? originalMonthlyTotal : 0);
+    originalSubtotal +
+    originalShipping +
+    (includePlan ? originalMonthlyTotal : 0);
 
   return {
     subtotal,

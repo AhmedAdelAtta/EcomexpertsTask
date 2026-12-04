@@ -1,4 +1,4 @@
-import styles from './QuantityStepper.module.css';
+import styles from "./QuantityStepper.module.css";
 
 export default function QuantityStepper({
   quantity = 0,
@@ -6,8 +6,8 @@ export default function QuantityStepper({
   max = Infinity,
   onIncrement,
   onDecrement,
-  variant = 'card',
-  label = 'Product',
+  variant = "card",
+  label = "Product",
 }) {
   const canDecrement = quantity > min;
   const canIncrement = quantity < max;
@@ -26,7 +26,12 @@ export default function QuantityStepper({
         aria-label={`Decrease ${label} quantity`}
       >
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M4 8h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <path
+            d="M4 8h8"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
         </svg>
       </button>
 
@@ -42,7 +47,12 @@ export default function QuantityStepper({
         aria-label={`Increase ${label} quantity`}
       >
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M4 8h8M8 4v8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <path
+            d="M4 8h8M8 4v8"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
         </svg>
       </button>
     </div>

@@ -1,44 +1,44 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from "vitest";
 
 import {
   formatCurrency,
   getUnitPricing,
   calculateLinePricing,
   calculateBundleTotals,
-} from '../../utils/pricing';
+} from "../../utils/pricing";
 
-import { getBundleSummary } from '../../utils/bundleSelectors';
+import { getBundleSummary } from "../../utils/bundleSelectors";
 
-import initialBundle from '../../data/initialBundle.json';
+import initialBundle from "../../data/initialBundle.json";
 
-describe('Currency formatting', () => {
-  it('formats integer cents as USD', () => {
-    expect(formatCurrency(2798)).toBe('$27.98');
+describe("Currency formatting", () => {
+  it("formats integer cents as USD", () => {
+    expect(formatCurrency(2798)).toBe("$27.98");
   });
 
-  it('formats zero correctly', () => {
-    expect(formatCurrency(0)).toBe('$0.00');
+  it("formats zero correctly", () => {
+    expect(formatCurrency(0)).toBe("$0.00");
   });
 
-  it('formats large amounts with separators', () => {
-    expect(formatCurrency(123456)).toBe('$1,234.56');
+  it("formats large amounts with separators", () => {
+    expect(formatCurrency(123456)).toBe("$1,234.56");
   });
 });
 
-describe('Unit pricing', () => {
-  it('uses product prices by default', () => {
+describe("Unit pricing", () => {
+  it("uses product prices by default", () => {
     expect(
       getUnitPricing({
         price: 2798,
         compareAtPrice: 3598,
-      })
+      }),
     ).toEqual({
       price: 2798,
       compareAtPrice: 3598,
     });
   });
 
-  it('supports variant-specific pricing', () => {
+  it("supports variant-specific pricing", () => {
     expect(
       getUnitPricing(
         {
@@ -48,32 +48,32 @@ describe('Unit pricing', () => {
         {
           price: 2998,
           compareAtPrice: 3998,
-        }
-      )
+        },
+      ),
     ).toEqual({
       price: 2998,
       compareAtPrice: 3998,
     });
   });
 
-  it('handles products without discounts', () => {
+  it("handles products without discounts", () => {
     expect(
       getUnitPricing({
         price: 6998,
         compareAtPrice: null,
-      })
+      }),
     ).toEqual({
       price: 6998,
       compareAtPrice: 6998,
     });
   });
 
-  it('prevents negative savings', () => {
+  it("prevents negative savings", () => {
     expect(
       getUnitPricing({
         price: 3000,
         compareAtPrice: 2000,
-      })
+      }),
     ).toEqual({
       price: 3000,
       compareAtPrice: 3000,
@@ -81,15 +81,15 @@ describe('Unit pricing', () => {
   });
 });
 
-describe('Line pricing', () => {
-  it('multiplies unit prices by quantity', () => {
+describe("Line pricing", () => {
+  it("multiplies unit prices by quantity", () => {
     const result = calculateLinePricing(
       {
         price: 3498,
         compareAtPrice: 3998,
       },
       null,
-      2
+      2,
     );
 
     expect(result.total).toBe(6996);
@@ -97,28 +97,28 @@ describe('Line pricing', () => {
     expect(result.savings).toBe(1000);
   });
 
-  it('calculates savings for free products', () => {
+  it("calculates savings for free products", () => {
     const result = calculateLinePricing(
       {
         price: 0,
         compareAtPrice: 2992,
       },
       null,
-      1
+      1,
     );
 
     expect(result.total).toBe(0);
     expect(result.savings).toBe(2992);
   });
 
-  it('returns zero totals for zero quantity', () => {
+  it("returns zero totals for zero quantity", () => {
     const result = calculateLinePricing(
       {
         price: 2798,
         compareAtPrice: 3598,
       },
       null,
-      0
+      0,
     );
 
     expect(result.total).toBe(0);
@@ -127,8 +127,8 @@ describe('Line pricing', () => {
   });
 });
 
-describe('Bundle totals', () => {
-  it('calculates the initial bundle correctly', () => {
+describe("Bundle totals", () => {
+  it("calculates the initial bundle correctly", () => {
     const { totals } = getBundleSummary(initialBundle);
 
     expect(totals.total).toBe(20987);
@@ -138,7 +138,7 @@ describe('Bundle totals', () => {
     expect(totals.shipping).toBe(0);
   });
 
-  it('separates recurring and one-time charges', () => {
+  it("separates recurring and one-time charges", () => {
     const totals = calculateBundleTotals([
       {
         total: 5000,
@@ -148,7 +148,7 @@ describe('Bundle totals', () => {
       {
         total: 999,
         originalTotal: 1299,
-        billingInterval: 'month',
+        billingInterval: "month",
       },
     ]);
 

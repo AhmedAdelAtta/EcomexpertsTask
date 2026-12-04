@@ -1,4 +1,4 @@
-import styles from './Icon.module.css';
+import styles from "./Icon.module.css";
 
 const iconPaths = {
   camera: (
@@ -45,14 +45,16 @@ const iconPaths = {
     </>
   ),
 
-  'chevron-down': <path d="m5 9 7 8 7-8H5Z" fill="currentColor" stroke="none" />,
+  "chevron-down": (
+    <path d="m5 9 7 8 7-8H5Z" fill="currentColor" stroke="none" />
+  ),
 
-  'chevron-up': <path d="m5 15 7-8 7 8H5Z" fill="currentColor" stroke="none" />,
+  "chevron-up": <path d="m5 15 7-8 7 8H5Z" fill="currentColor" stroke="none" />,
 
   check: <path d="m5 12 4 4L19 6" />,
 };
 
-export default function Icon({ name, size = 24, className = '' }) {
+export default function Icon({ name, size = 24, className = "" }) {
   const paths = iconPaths[name];
 
   if (!paths) {

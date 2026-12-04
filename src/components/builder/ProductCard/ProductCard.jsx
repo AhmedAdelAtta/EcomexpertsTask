@@ -1,24 +1,29 @@
-import { useState } from 'react';
+import { useState } from "react";
 
-import { useBundle } from '../../../hooks/useBundle';
+import { useBundle } from "../../../hooks/useBundle";
 
-import { getVariantById, getQuantityLimits } from '../../../utils/catalog';
+import { getVariantById, getQuantityLimits } from "../../../utils/catalog";
 
-import { getQuantity, getActiveVariantId, isProductSelected } from '../../../utils/bundleSelectors';
+import {
+  getQuantity,
+  getActiveVariantId,
+  isProductSelected,
+} from "../../../utils/bundleSelectors";
 
-import { getUnitPricing } from '../../../utils/pricing';
-import { getImageUrl } from '../../../utils/assets';
+import { getUnitPricing } from "../../../utils/pricing";
+import { getImageUrl } from "../../../utils/assets";
 
-import DiscountBadge from '../../common/DiscountBadge/DiscountBadge';
-import VariantSelector from '../../common/VariantSelector/VariantSelector';
-import QuantityStepper from '../../common/QuantityStepper/QuantityStepper';
-import PriceDisplay from '../../common/PriceDisplay/PriceDisplay';
-import Icon from '../../common/Icon/Icon';
+import DiscountBadge from "../../common/DiscountBadge/DiscountBadge";
+import VariantSelector from "../../common/VariantSelector/VariantSelector";
+import QuantityStepper from "../../common/QuantityStepper/QuantityStepper";
+import PriceDisplay from "../../common/PriceDisplay/PriceDisplay";
+import Icon from "../../common/Icon/Icon";
 
-import styles from './ProductCard.module.css';
+import styles from "./ProductCard.module.css";
 
 export default function ProductCard({ product }) {
-  const { state, incrementQuantity, decrementQuantity, selectVariant } = useBundle();
+  const { state, incrementQuantity, decrementQuantity, selectVariant } =
+    useBundle();
 
   const [showDetails, setShowDetails] = useState(false);
 
@@ -44,11 +49,11 @@ export default function ProductCard({ product }) {
     <article
       className={[
         styles.card,
-        selected ? styles.selected : '',
-        product.stepId === 'cameras' ? styles.cameraCard : '',
+        selected ? styles.selected : "",
+        product.stepId === "cameras" ? styles.cameraCard : "",
       ]
         .filter(Boolean)
-        .join(' ')}
+        .join(" ")}
     >
       <div className={styles.media}>
         {product.badge && (
@@ -57,7 +62,9 @@ export default function ProductCard({ product }) {
           </div>
         )}
 
-        {product.required && <span className={styles.requiredBadge}>Required</span>}
+        {product.required && (
+          <span className={styles.requiredBadge}>Required</span>
+        )}
 
         {imageUrl ? (
           <img className={styles.image} src={imageUrl} alt={productLabel} />
@@ -70,14 +77,14 @@ export default function ProductCard({ product }) {
         <h3 className={styles.title}>{product.name}</h3>
 
         <p className={styles.description}>
-          {product.description}{' '}
+          {product.description}{" "}
           <button
             type="button"
             className={styles.learnMore}
             aria-expanded={showDetails}
             onClick={() => setShowDetails((current) => !current)}
           >
-            {showDetails ? 'Show Less' : 'Learn More'}
+            {showDetails ? "Show Less" : "Learn More"}
           </button>
         </p>
 
@@ -88,11 +95,16 @@ export default function ProductCard({ product }) {
             {product.required && <p>Required for this system.</p>}
 
             {product.variants.length > 0 && (
-              <p>Available colors: {product.variants.map((variant) => variant.name).join(', ')}</p>
+              <p>
+                Available colors:{" "}
+                {product.variants.map((variant) => variant.name).join(", ")}
+              </p>
             )}
 
             <p>
-              {product.billingInterval === 'month' ? 'Monthly subscription.' : 'One-time purchase.'}
+              {product.billingInterval === "month"
+                ? "Monthly subscription."
+                : "One-time purchase."}
             </p>
           </div>
         )}

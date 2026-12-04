@@ -1,27 +1,31 @@
-import { useId } from 'react';
+import { useId } from "react";
 
-import { useBundle } from '../../../hooks/useBundle';
+import { useBundle } from "../../../hooks/useBundle";
 
-import { DEFAULT_VARIANT, getProductsByStep } from '../../../utils/catalog';
+import { DEFAULT_VARIANT, getProductsByStep } from "../../../utils/catalog";
 
-import { getQuantity } from '../../../utils/bundleSelectors';
+import { getQuantity } from "../../../utils/bundleSelectors";
 
-import { getUnitPricing, formatCurrency } from '../../../utils/pricing';
+import { getUnitPricing, formatCurrency } from "../../../utils/pricing";
 
-import Icon from '../../common/Icon/Icon';
-import PriceDisplay from '../../common/PriceDisplay/PriceDisplay';
+import Icon from "../../common/Icon/Icon";
+import PriceDisplay from "../../common/PriceDisplay/PriceDisplay";
 
-import styles from './PlanSelector.module.css';
+import styles from "./PlanSelector.module.css";
 
 export default function PlanSelector() {
   const groupId = useId();
 
   const { state, incrementQuantity, decrementQuantity } = useBundle();
 
-  const [plan] = getProductsByStep('plan');
+  const [plan] = getProductsByStep("plan");
 
   if (!plan) {
-    return <p className={styles.intro}>No subscription plans are currently available.</p>;
+    return (
+      <p className={styles.intro}>
+        No subscription plans are currently available.
+      </p>
+    );
   }
 
   const quantity = getQuantity(state, plan.id, DEFAULT_VARIANT);
@@ -45,14 +49,19 @@ export default function PlanSelector() {
   return (
     <div className={styles.wrapper}>
       <p className={styles.intro}>
-        Choose a monthly plan for your security system, or continue without a subscription.
+        Choose a monthly plan for your security system, or continue without a
+        subscription.
       </p>
 
       <fieldset className={styles.options}>
-        <legend className={styles.visuallyHidden}>Choose a subscription plan</legend>
+        <legend className={styles.visuallyHidden}>
+          Choose a subscription plan
+        </legend>
 
         <label
-          className={[styles.option, hasPlan ? styles.selected : ''].filter(Boolean).join(' ')}
+          className={[styles.option, hasPlan ? styles.selected : ""]
+            .filter(Boolean)
+            .join(" ")}
         >
           <input
             className={styles.radio}
@@ -90,12 +99,14 @@ export default function PlanSelector() {
           <span className={styles.selectionLabel} aria-hidden="true">
             {hasPlan && <Icon name="check" size={16} />}
 
-            {hasPlan ? 'Selected' : 'Select plan'}
+            {hasPlan ? "Selected" : "Select plan"}
           </span>
         </label>
 
         <label
-          className={[styles.option, !hasPlan ? styles.selected : ''].filter(Boolean).join(' ')}
+          className={[styles.option, !hasPlan ? styles.selected : ""]
+            .filter(Boolean)
+            .join(" ")}
         >
           <input
             className={styles.radio}
@@ -120,17 +131,23 @@ export default function PlanSelector() {
           </div>
 
           <p className={styles.description}>
-            Continue building your security system without a monthly subscription.
+            Continue building your security system without a monthly
+            subscription.
           </p>
 
           <div className={styles.pricing}>
-            <PriceDisplay price={0} billingInterval="month" variant="review" showFree={false} />
+            <PriceDisplay
+              price={0}
+              billingInterval="month"
+              variant="review"
+              showFree={false}
+            />
           </div>
 
           <span className={styles.selectionLabel} aria-hidden="true">
             {!hasPlan && <Icon name="check" size={16} />}
 
-            {!hasPlan ? 'Selected' : 'Continue without plan'}
+            {!hasPlan ? "Selected" : "Continue without plan"}
           </span>
         </label>
       </fieldset>

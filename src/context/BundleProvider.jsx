@@ -1,12 +1,12 @@
-import { useCallback, useMemo, useReducer } from 'react';
+import { useCallback, useMemo, useReducer } from "react";
 
-import { BundleContext } from './BundleContext';
+import { BundleContext } from "./BundleContext";
 
-import { BUNDLE_ACTIONS, bundleReducer } from './bundleReducer';
+import { BUNDLE_ACTIONS, bundleReducer } from "./bundleReducer";
 
-import { getBundleSummary } from '../utils/bundleSelectors';
+import { getBundleSummary } from "../utils/bundleSelectors";
 
-import { loadBundle } from '../utils/storage';
+import { loadBundle } from "../utils/storage";
 
 export default function BundleProvider({ children }) {
   const [state, dispatch] = useReducer(bundleReducer, undefined, loadBundle);
@@ -61,8 +61,18 @@ export default function BundleProvider({ children }) {
       toggleStep,
       openStep,
     }),
-    [state, summary, incrementQuantity, decrementQuantity, selectVariant, toggleStep, openStep]
+    [
+      state,
+      summary,
+      incrementQuantity,
+      decrementQuantity,
+      selectVariant,
+      toggleStep,
+      openStep,
+    ],
   );
 
-  return <BundleContext.Provider value={value}>{children}</BundleContext.Provider>;
+  return (
+    <BundleContext.Provider value={value}>{children}</BundleContext.Provider>
+  );
 }

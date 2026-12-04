@@ -1,11 +1,9 @@
-import products from '../data/products.json';
+import { products } from "../data/bundleData";
 
-export const DEFAULT_VARIANT = 'default';
-
-const productMap = new Map(products.map((product) => [product.id, product]));
+export const DEFAULT_VARIANT = "default";
 
 export function getProductById(productId) {
-  return productMap.get(productId);
+  return products.find((product) => product.id === productId);
 }
 
 export function getProductsByStep(stepId) {
@@ -28,7 +26,9 @@ export function getProductVariants(product) {
 }
 
 export function getVariantById(product, variantId) {
-  return getProductVariants(product).find((variant) => variant.id === variantId);
+  return getProductVariants(product).find(
+    (variant) => variant.id === variantId,
+  );
 }
 
 export function getQuantityLimits(product) {

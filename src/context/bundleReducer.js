@@ -1,15 +1,19 @@
-import steps from '../data/steps.json';
+import { steps } from "../data/bundleData";
 
-import { getProductById, getVariantById, getQuantityLimits } from '../utils/catalog';
+import {
+  getProductById,
+  getVariantById,
+  getQuantityLimits,
+} from "../utils/catalog";
 
-import { getQuantity } from '../utils/bundleSelectors';
+import { getQuantity } from "../utils/bundleSelectors";
 
 export const BUNDLE_ACTIONS = {
-  INCREMENT_QUANTITY: 'INCREMENT_QUANTITY',
-  DECREMENT_QUANTITY: 'DECREMENT_QUANTITY',
-  SELECT_VARIANT: 'SELECT_VARIANT',
-  TOGGLE_STEP: 'TOGGLE_STEP',
-  OPEN_STEP: 'OPEN_STEP',
+  INCREMENT_QUANTITY: "INCREMENT_QUANTITY",
+  DECREMENT_QUANTITY: "DECREMENT_QUANTITY",
+  SELECT_VARIANT: "SELECT_VARIANT",
+  TOGGLE_STEP: "TOGGLE_STEP",
+  OPEN_STEP: "OPEN_STEP",
 };
 
 function isValidStep(stepId) {
@@ -78,7 +82,11 @@ export function bundleReducer(state, action) {
 
       const product = getProductById(productId);
 
-      if (!product || !product.variants?.length || !getVariantById(product, variantId)) {
+      if (
+        !product ||
+        !product.variants?.length ||
+        !getVariantById(product, variantId)
+      ) {
         return state;
       }
 
